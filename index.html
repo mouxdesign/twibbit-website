@@ -119,12 +119,12 @@ blockquote.pull cite{display:block;font-family:var(--mono);font-style:normal;fon
 .words blockquote{font-size:16px;line-height:1.55;color:var(--fg)}
 .words figcaption{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint);margin-top:10px}
 #report ul.nums{display:block;margin:0;padding:0;list-style:none;border:0}
-#report ul.nums li{display:grid;grid-template-columns:minmax(96px,150px) 1fr;gap:18px;align-items:baseline;border-top:1px solid var(--line);padding:16px 0}
+#report ul.nums li{display:grid;grid-template-columns:minmax(96px,150px) 1fr;gap:18px;align-items:center;border-top:1px solid var(--line);padding:16px 0}
 #report ul.nums li b{font-weight:300;font-size:46px;line-height:1;letter-spacing:-.03em}#report ul.nums li b small{font-size:.38em;color:var(--mute)}
 #report ul.nums li span{color:var(--fg);font-size:16px}
 #report ul.nums li.note{display:block;color:var(--faint);font-size:14px}
 .blk p.bridge{margin-top:32px;color:var(--fg);font-weight:600}
-.tier{margin-top:8px}.job{display:grid;grid-template-columns:minmax(80px,120px) 1fr;gap:18px;align-items:baseline;border-top:1px solid var(--line);padding:16px 0}
+.tier{margin-top:8px}.job{display:grid;grid-template-columns:minmax(80px,120px) 1fr;gap:18px;align-items:center;border-top:1px solid var(--line);padding:16px 0}
 .job b{font-weight:300;font-size:40px;line-height:1;letter-spacing:-.03em}.job b small{font-size:.38em;color:var(--mute)}.job span{font-size:16px}
 .job:after,.nums li:after{display:none!important}
 .stagelist{display:grid;gap:10px}.stage{display:flex;gap:16px;align-items:flex-start;background:var(--band);border-radius:18px;padding:18px 20px}
@@ -172,7 +172,7 @@ blockquote.pull cite{display:block;font-family:var(--mono);font-style:normal;fon
 .hcta i{width:32px;height:32px;border-radius:50%;background:#fff;color:var(--iris);display:grid;place-items:center;font-style:normal;font-size:15px}
 .hero{background:radial-gradient(900px 300px at 50% 115%,rgba(75,66,184,.45) 0,rgba(75,66,184,0) 70%),var(--deep)!important}
 /* glass + dots */
-:root{--dotD:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.3px) 0 0/22px 22px;--dotL:radial-gradient(rgba(111,99,245,.26) 1px,transparent 1.3px) 0 0/22px 22px;
+:root{--dotD:radial-gradient(rgba(255,255,255,.16) 1px,transparent 1.3px) 0 0/31px 31px;--dotL:radial-gradient(rgba(111,99,245,.26) 1px,transparent 1.3px) 0 0/31px 31px;
 --glassL:linear-gradient(160deg,rgba(255,255,255,.78),rgba(255,255,255,.38));--glassD:linear-gradient(160deg,rgba(255,255,255,.1),rgba(255,255,255,.03))}
 .hero{background:var(--dotD),radial-gradient(900px 300px at 50% 115%,rgba(75,66,184,.45) 0,rgba(75,66,184,0) 70%),var(--deep)!important}
 .end{background:var(--dotD),radial-gradient(700px 260px at 80% 0,rgba(75,66,184,.4) 0,rgba(75,66,184,0) 70%),var(--deep)}
@@ -203,6 +203,33 @@ nav{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.02
  .pin .lab{margin-bottom:10px!important}
  .ph{width:min(168px,48%)!important}
 }
+/* report: alternating dark / light chapters */
+#report{--gut:max(16px,calc((100vw - 860px)/2))}
+#report .rwrap{max-width:none;padding-left:0;padding-right:0}
+#report .rwrap>*{padding-left:var(--gut);padding-right:var(--gut)}
+#report .rwrap>aside.callout{padding:clamp(26px,4vw,48px);margin:24px var(--gut)}
+#report .rwrap>.blk{border-top:0}
+#report .rwrap>section.blk.ch{padding-top:clamp(64px,9vw,112px);padding-bottom:clamp(64px,9vw,112px)}
+#report .rwrap>section.blk.ch:nth-of-type(odd){background:var(--dotD),radial-gradient(520px 320px at 85% 0,rgba(111,99,245,.32),rgba(111,99,245,0) 70%),var(--deep);color:#fff;position:relative}
+#report .rwrap>section.blk.ch:nth-of-type(odd) h2,#report .rwrap>section.blk.ch:nth-of-type(odd) blockquote.pull,#report .rwrap>section.blk.ch:nth-of-type(odd) p.bridge{color:#fff}
+#report .rwrap>section.blk.ch:nth-of-type(odd) p{color:#c9c7e6}
+#report .rwrap>section.blk.ch:nth-of-type(odd) h3,#report .rwrap>section.blk.ch:nth-of-type(odd) .kick,#report .rwrap>section.blk.ch:nth-of-type(odd) blockquote.pull cite{color:#b8b4ee}
+#report .rwrap>section.blk.ch:nth-of-type(odd) a:not(.backtop),#report .rwrap>section.blk.ch:nth-of-type(odd) .backtop{color:#b3abff}
+#report .rwrap>section.blk.ch:nth-of-type(odd) .words figure,#report .rwrap>section.blk.ch:nth-of-type(odd) .stage{background:var(--glassD)!important;border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.18);color:#fff}
+#report .rwrap>section.blk.ch:nth-of-type(odd) .words blockquote,#report .rwrap>section.blk.ch:nth-of-type(odd) ul.nums li span,#report .rwrap>section.blk.ch:nth-of-type(odd) .job span,#report .rwrap>section.blk.ch:nth-of-type(odd) .stage span{color:#fff}
+#report .rwrap>section.blk.ch:nth-of-type(odd) .words figcaption,#report .rwrap>section.blk.ch:nth-of-type(odd) .note,#report .rwrap>section.blk.ch:nth-of-type(odd) ul.nums li.note{color:#b8b4ee}
+#report .rwrap>section.blk.ch:nth-of-type(odd) ul.nums li,#report .rwrap>section.blk.ch:nth-of-type(odd) .job{border-top-color:rgba(255,255,255,.16)}
+#report .rwrap>section.blk.ch:nth-of-type(odd) ul.nums li b,#report .rwrap>section.blk.ch:nth-of-type(odd) .job b{color:#fff}
+#report .rwrap>section.blk.ch:nth-of-type(odd) b small{color:#8f8fb0}
+#report .rwrap>section.blk.ch:nth-of-type(odd) .stage i{background:rgba(255,255,255,.12);color:#b3abff}
+#report .rwrap>section.blk.ch:nth-of-type(odd) .stage.done i{background:var(--iris);color:#fff}
+#report .rwrap>section.blk.ch:nth-of-type(odd) .stage em{color:#b3abff}
+#report .rwrap>section.blk.ch:nth-of-type(odd) blockquote{color:#fff}
+#report ul.nums li b,.job b{display:block;line-height:1;align-self:center;padding-top:.04em}#report ul.nums li span,.job span{line-height:1.4;align-self:center}
+#report .rwrap>section.blk.ch:nth-of-type(odd) .steps li{color:#fff;border-top-color:rgba(255,255,255,.16)}
+#report .rwrap>section.blk.ch:nth-of-type(odd) .steps b{color:#b3abff}
+#report .rwrap>section.blk.ch:nth-of-type(odd) .steps span{color:#fff}
+.blk .steps{margin-bottom:32px}
 /* closing */
 .end{background:var(--deep);color:#fff;border-radius:36px;margin:0 12px 12px;padding-block:clamp(70px,10vw,130px);position:relative;overflow:hidden}
 .end h2{font-weight:300;font-size:clamp(32px,5.4vw,68px);line-height:1.05;letter-spacing:-.025em;margin:22px 0 0;max-width:12em}
@@ -231,11 +258,11 @@ nav{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.02
    <a class="hcta" href="https://github.com/mouxdesign/twibbit">Get Twibbit <i>&#8599;</i></a>
   </div>
  </div>
- <span class="cross" style="left:16px;top:96px;color:#b8b4ee"></span><span class="cross" style="right:16px;top:96px;color:#b8b4ee"></span>
+ 
 </header>
 
 <section class="sec" id="problem"><div class="w">
- <span class="cross" style="left:12px;top:28px"></span><span class="cross" style="right:12px;top:28px"></span>
+ 
  <div class="lab"><b>01</b> / Why</div>
  <p class="rev" data-rev>You direct an AI agent to build your bitcoin app. It writes the code fast. But nobody on the team is checking how the app feels to the person using it, and in bitcoin some actions cannot be undone.</p>
  
@@ -251,7 +278,7 @@ nav{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.02
     <div class="st"><h3>Twibbit adds the UX judgment</h3><p>It checks the screen the way a UX designer would, and flags anything people can't undo or won't understand.</p></div>
     <div class="st"><h3>You ship something people can trust</h3><p>Clear states, safe confirmations, and messages that say what actually happened.</p></div>
    </div>
-   <span class="cross" style="right:14px;top:14px;color:var(--faint)"></span>
+   
   </div>
   <div class="card r">
    <div class="view on"><div class="ph"><div class="sc"><span class="tag">Agent output</span><h4>Error</h4><div class="bad">Payment failed. Route not found (code 0x1F).</div><p>Nothing else is shown.</p><div class="btn" style="background:#ccc;color:#555">OK</div></div></div></div>
@@ -262,7 +289,7 @@ nav{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.02
 </div></div></section>
 
 <section class="sec" id="research"><div class="w">
- <span class="cross" style="left:12px;top:28px"></span><span class="cross" style="right:12px;top:28px"></span>
+ 
  <div class="lab"><b>02</b> / Research</div>
  <p class="rev" data-rev>We asked 10 bitcoin builders how they really build. Every one of them uses AI to write code. Most act as the director, and nine in ten asked for the same thing.</p>
  <div class="nums">
@@ -277,7 +304,7 @@ nav{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.02
 </div></section>
 
 <section class="sec who2" id="who"><div class="w">
- <span class="cross" style="left:12px;top:28px"></span><span class="cross" style="right:12px;top:28px"></span>
+ 
  <div class="lab"><b>03</b> / Who is building it</div>
  <h2 class="t">Open source, and built in public.</h2>
  <p class="b">We're building it openly, in one public repository, so you can see how it develops, contribute, and tell us what your agent gets wrong.</p>
@@ -288,7 +315,7 @@ nav{background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.02
  </div>
 </div></section>
 <section class="end" id="build"><div class="w">
- <span class="cross" style="left:12px;top:-60px"></span>
+ 
  <div class="lab"><b>04</b> / Open source</div>
  <h2>Get Twibbit.</h2>
  <p>One public repository for the research and the skill files. See how it develops, contribute, and tell us what your agent gets wrong.</p>
